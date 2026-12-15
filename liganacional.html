@@ -12,6 +12,12 @@
     <!-- FAVICON -->
     <link rel="shortcut icon" href="assets/image/favicon.png" type="image/x-icon">
 
+    <!-- ETIQUETAS PARA IOS (WEB APP NATIVA) -->
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Básquet">
+    <link rel="apple-touch-icon" href="assets/image/favicon.png">
+
     <!-- ICONS -->
     <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
     <link href="https://cdn.jsdelivr.net/npm/remixicon@3.4.0/fonts/remixicon.css" rel="stylesheet">
@@ -32,11 +38,10 @@
             <nav class="navbar">
 
                 <ul class="navbar-list">
-                    <li><a href="./liganacional.html" class="navbar-link">Liga Nacional</a></li>
-                    <li><a href="./ligaargentina.html" class="navbar-link">Liga Argentina</a></li>
-                    <li><a href="./ligafemenina.html" class="navbar-link">Liga Femenina</a></li>
-                    <!-- <li><a href="./ligafederal.html" class="navbar-link">Liga Federal 2026</a></li> -->
-                    <li><a href="./premetro.html" class="navbar-link">Liga Metropolitana</a></li>
+                    <li><a href="liganacional.html" class="navbar-link">Liga Nacional</a></li>
+                    <li><a href="ligaargentina.html" class="navbar-link">Liga Argentina</a></li>
+                    <li><a href="ligafederal.html" class="navbar-link">Liga Federal</a></li>
+                    <li><a href="premetro.html" class="navbar-link">Liga Metropolitana</a></li>
                 </ul>
 
                 <div class="header-actions">
@@ -68,7 +73,7 @@
 
                     </div>
 
-                    <figure class="hero-banner"><img src="assets/image/LNB.svg" alt="Liga Nacional"></figure>
+                    <figure class="hero-banner"><img src="assets/image/lnb.svg" alt="Liga Nacional" style="max-height: 150px;"></figure>
 
                 </div>
 
@@ -90,7 +95,7 @@
 
                             <label for="phaseSelect">Seleccionar FASE</label>
 
-                            <select id="phaseSelect" class="custom-select" onchange="loadData()">
+                            <select id="phaseSelect" class="custom-select" onchange="updatePublicConferenceSelect()">
                                 <option value="">Cargando Fases...</option>
                             </select>
 
@@ -98,9 +103,19 @@
 
                         <div class="custom-select-wrapper">
 
-                            <label for="teamFilterSelect">Filtrar EQUIPO</label>
+                            <label for="conferenceSelect">Seleccionar CONFERENCIA</label>
 
-                            <select id="teamFilterSelect" class="custom-select" onchange="filterMatchesByTeam()">
+                            <select id="conferenceSelect" class="custom-select" onchange="loadData()" disabled>
+                                <option value="">Esperando fase...</option>
+                            </select>
+
+                        </div>
+
+                        <div class="custom-select-wrapper">
+
+                            <label for="teamFilterSelect">Filtrar EQUIPO</label>
+                            
+                            <select id="teamFilterSelect" class="custom-select" onchange="filterMatchesByTeam()" disabled>
                                 <option value="">Todos los equipos</option>
                             </select>
 
@@ -135,8 +150,9 @@
                         
                         <div class="stat-card">
 
-                            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                            <div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 20px;">
                                 <h3 class="card-header-title" style="margin:0;">Partidos</h3>
+                                <span id="zone-stadium-banner" class="hidden" style="font-size:0.8rem; font-weight:800; color:var(--accent-color); background:var(--bg-base); padding:5px 10px; border-radius:8px; border:1px solid var(--border-color);"></span>
                             </div>
 
                             <div id="matches-container">
@@ -162,9 +178,9 @@
                                             <th class="col-pg" title="Ganados">PG</th>
                                             <th class="col-pp" title="Perdidos">PP</th>
                                             <th class="col-pct" title="Porcentaje">%</th>
-                                            <th class="col-pf" title="Goles a Favor">GF</th>
-                                            <th class="col-pc" title="Goles en Contra">GC</th>
-                                            <th class="col-dg" title="Diferencia de Gol">DG</th>
+                                            <th class="col-pf" title="Puntos a Favor">PF</th>
+                                            <th class="col-pc" title="Puntos en Contra">PC</th>
+                                            <th class="col-dg" title="Diferencia de Puntos">DIF</th>
                                             <th class="col-racha" title="Últimos 5 partidos">Racha</th>
                                         </tr>
 
@@ -173,7 +189,7 @@
                                     <tbody id="standings-body">
 
                                         <tr>
-                                            <td colspan="10" style="text-align:center; color:#888; padding:30px;">Cargando equipos...</td>
+                                            <td colspan="10" style="text-align:center; color:#888; padding:30px;">Esperando selección...</td>
                                         </tr>
 
                                     </tbody>
@@ -182,7 +198,10 @@
 
                             </div>
 
-                            <div class="standings-legend" style="margin-top: 25px; padding: 15px; background: var(--card-bg); border-radius: 12px; border: 1px dashed var(--border-color); font-size: 0.85rem; font-weight: 700; color: var(--cool-gray);">
+                            <!-- TABLA COMPARATIVA DE MEJORES SEGUNDOS (VISIBLE SOLO SI LA FASE TIENE ESA REGLA) -->
+                            <div id="best-seconds-public-box" class="hidden" style="margin-top: 25px;"></div>
+                            
+                            <div id="standings-legend" class="standings-legend" style="margin-top: 25px; padding: 15px; background: var(--card-bg); border-radius: 12px; border: 1px dashed var(--border-color); font-size: 0.85rem; font-weight: 700; color: var(--cool-gray);">
                                 
                                 <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 10px;">
                                     <div style="width: 14px; height: 14px; background: #28a745; border-radius: 4px; flex-shrink: 0;"></div>
@@ -210,7 +229,7 @@
                         <div id="daily-matches-container">
                             <p style="text-align:center; color:#888; padding: 30px;">Selecciona una fecha.</p>
                         </div>
-                        
+
                     </div>
 
                     <div id="view-calendar-content" class="hidden">
@@ -243,20 +262,7 @@
 
             <div class="container">
                 <div class="footer-brand"><a href="#" class="logo"><img src="assets/image/favicon.png" width="100px"></a><p class="footer-text">Seguinos en nuestras redes!</p><ul class="social-list"><li><a href="https://linktr.ee/basquetaldia" class="social-link" target="_blank"><i class="ri-links-line"></i></a></li></ul></div>
-                
-                <div class="footer-link-box">
-                    
-                    <ul class="footer-list">
-                        <li><p class="footer-item-title">Competencias</p></li>
-                        <li><a href="liganacional.html" class="footer-link">Liga Nacional</a></li>
-                        <li><a href="ligaargentina.html" class="footer-link">Liga Argentina</a></li>
-                        <li><a href="ligafemenina.html" class="footer-link">Liga Femenina</a></li>
-                        <!-- <li><a href="ligafederal.html" class="footer-link">Liga Federal</a></li> -->
-                        <li><a href="premetro.html" class="footer-link">Liga Metropolitana</a></li>
-                    </ul>
-                    
-                </div>
-                
+                <div class="footer-link-box"><ul class="footer-list"><li><p class="footer-item-title">Competencias</p></li><li><a href="liganacional.html" class="footer-link">Liga Nacional</a></li><li><a href="ligaargentina.html" class="footer-link">Liga Argentina</a></li><li><a href="ligafederal.html" class="footer-link">Liga Federal</a></li><li><a href="premetro.html" class="footer-link">Liga Metropolitana</a></li></ul></div>
             </div>
 
         </div>
@@ -270,27 +276,67 @@
             </div>
 
         </div>
-
+    
     </footer>
 
     <style>
+        .t-logo, .dmc-logo, .cal-team-logo {
+            background: transparent !important;
+            border: none !important;
+            box-shadow: none !important;
+            padding: 0 !important;
+            border-radius: 0 !important;
+            object-fit: contain;
+        }
 
         .racha-box { display: flex; gap: 4px; justify-content: center; align-items: center; }
         .r-badge { width: 22px; height: 22px; border-radius: 4px; display: flex; align-items: center; justify-content: center; font-size: 0.75rem; font-weight: 900; color: white; }
         .r-win { background-color: var(--green); } .r-loss { background-color: var(--red); }
         .col-racha { text-align: center; }
-        
         .team-link { color: inherit; text-decoration: none; }
 
-        .day-accordion { margin-bottom: 12px; }
-        .day-accordion summary {
+        .day-accordion, .daily-accordion { margin-bottom: 12px; }
+        .day-accordion summary, .daily-accordion summary {
             background: #f8fafc; padding: 10px 15px; border-radius: 8px; font-weight: 900; font-size: 0.85rem; color: var(--accent-color);
             cursor: pointer; list-style: none; display: flex; align-items: center; border: 1px dashed var(--border-color); text-transform: uppercase;
             transition: background 0.2s;
         }
-        .day-accordion summary:hover { background: #f1f5f9; }
-        .day-accordion summary::-webkit-details-marker { display: none; }
-        .day-accordion-content { padding-top: 10px; display: flex; flex-direction: column; gap: 10px; }
+        .day-accordion summary:hover, .daily-accordion summary:hover { background: #f1f5f9; }
+        .day-accordion summary::-webkit-details-marker,
+        .daily-accordion summary::-webkit-details-marker { display: none; }
+        .day-accordion-content, .daily-accordion-content { padding-top: 10px; display: flex; flex-direction: column; gap: 10px; }
+
+        .best-sec-public-card {
+            background: var(--bg-base, #f8fafc);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            overflow: hidden;
+        }
+        .best-sec-public-header {
+            padding: 10px 14px;
+            font-weight: 900;
+            font-size: 0.85rem;
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+        }
+        .best-sec-public-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.82rem;
+        }
+        .best-sec-public-table th,
+        .best-sec-public-table td {
+            padding: 8px 6px;
+            text-align: center;
+            border-bottom: 1px solid var(--border-color);
+            font-weight: 700;
+        }
+        .best-sec-public-table tr:last-child td {
+            border-bottom: none;
+        }
 
         .calendar-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 8px; width: 100%; }
         .calendar-day-header { font-weight: 900; text-align: center; color: var(--cool-gray); padding-bottom: 10px; border-bottom: 2px dashed var(--border-color); text-transform: uppercase; font-size: 0.85rem;}
@@ -305,7 +351,6 @@
             padding: 6px 4px; display: flex; flex-direction: column; cursor: default; box-shadow: 0 4px 10px rgba(0,0,0,0.02); 
             overflow: hidden; width: 100%;
         }
-
         .cal-ev-top { display: flex; justify-content: space-between; align-items: center; width: 100%; margin-bottom: 6px; padding-bottom: 4px; border-bottom: 1px dashed var(--border-color); }
         .cal-ev-time { font-size: 0.7rem; font-weight: 900; color: var(--cool-gray); white-space: nowrap; display: flex; align-items: center; gap: 3px; }
         .cal-ev-match { display: flex; justify-content: center; align-items: center; width: 100%; flex-wrap: nowrap; gap: 2px; }
@@ -313,24 +358,22 @@
         .cal-ev-team.home { justify-content: flex-end; }
         .cal-ev-team.away { justify-content: flex-start; }
         .cal-ev-code { font-size: 0.7rem; white-space: nowrap; overflow: hidden; text-overflow: clip; }
-        .cal-team-logo { width: 16px; height: 16px; object-fit: contain; flex-shrink: 0; }
-        .cal-channel-logo { width: 16px; height: 16px; object-fit: contain; border-radius: 3px; background: white; padding: 1px; border: 1px solid #e2e8f0; flex-shrink: 0;}
+        .cal-team-logo { width: 16px; height: 16px; flex-shrink: 0; }
+        .cal-channel-logo { width: 30px; height: 30px; object-fit: contain; border-radius: 4px; background: white; padding: 2px; border: 1px solid #e2e8f0; flex-shrink: 0;}
         .cal-ev-res-box { display: flex; align-items: center; background: var(--bg-base); padding: 1px 4px; border-radius: 4px; margin: 0 1px; flex-shrink: 0; white-space: nowrap; border: 1px solid var(--border-color); }
         .cal-ev-res-pts { font-size: 0.75rem; }
         .cal-ev-res-sep { margin: 0 2px; color: var(--cool-gray); font-size: 0.65rem; font-weight: 800; }
         .cal-ev-vs { font-size: 0.6rem; font-weight: 900; color: var(--cool-gray); background: #f1f5f9; padding: 1px 4px; border-radius: 4px; margin: 0 1px; flex-shrink: 0; }
         
         .calendar-events-container { display: flex; flex-direction: column; gap: 4px; }
-        
 
         @media (max-width: 768px) {
-            
-
             .table-responsive { overflow-x: hidden; width: 100%; }
             .table-responsive table { font-size: 0.85rem; width: 100%; min-width: 100%; }
             .table-responsive th, .table-responsive td { padding: 4px 2px; font-size: 0.85rem !important; }
+            .t-name-full, .t-name-code { display: none !important; } 
             .t-logo { width: 22px; height: 22px; margin: 0 auto; display: block; }
-            .col-racha { display: none; } /* Ocultamos la racha en celular para que entre todo perfecto */
+            .col-racha { display: none; }
             .cell-pos-box { width: 20px; height: 20px; font-size: 0.75rem; margin: 0 auto; }
 
             .calendar-grid { grid-template-columns: 1fr; gap: 0; grid-auto-rows: auto; }
@@ -345,7 +388,7 @@
             .cal-ev-top { margin-bottom: 12px; padding-bottom: 8px; }
             .cal-ev-time { font-size: 1rem; gap: 5px; }
             .cal-team-logo { width: 32px; height: 32px; }
-            .cal-channel-logo { width: 28px; height: 28px; }
+            .cal-channel-logo { width: 38px; height: 38px; }
             .cal-ev-code { font-size: 1.15rem; }
             .cal-ev-res-pts { font-size: 1.3rem; }
             .cal-ev-res-sep { font-size: 1rem; margin: 0 5px; }
@@ -353,19 +396,19 @@
             .cal-ev-res-box { padding: 4px 10px; border-radius: 8px; }
             .cal-ev-match { gap: 8px; }
             .cal-ev-team { gap: 8px; }
-
         }
 
         body.dark-mode .calendar-day { background: #0f172a; border-color: #334155; }
         body.dark-mode .calendar-event { background: #1e293b; border-color: #334155; }
         body.dark-mode .cal-channel-logo { border-color: #334155; }
         body.dark-mode .calendar-day-header { border-color: #334155; color: #94a3b8;}
-        body.dark-mode .day-accordion summary { background: #1e293b; border-color: #334155; }
-        body.dark-mode .day-accordion summary:hover { background: #0f172a; }
+        body.dark-mode .day-accordion summary,
+        body.dark-mode .daily-accordion summary { background: #1e293b; border-color: #334155; }
+        body.dark-mode .day-accordion summary:hover,
+        body.dark-mode .daily-accordion summary:hover { background: #0f172a; }
         body.dark-mode .cal-ev-res-box { background: #0f172a; border-color: #334155;}
         body.dark-mode .cal-ev-vs { background: #0f172a; }
         body.dark-mode .t-name-code { color: #f8fafc; }
-
     </style>
 
     <script type="module" src="assets/js/liganacional.js"></script>
