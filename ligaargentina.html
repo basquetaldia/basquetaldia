@@ -40,8 +40,7 @@
                 <ul class="navbar-list">
                     <li><a href="liganacional.html" class="navbar-link">Liga Nacional</a></li>
                     <li><a href="ligaargentina.html" class="navbar-link">Liga Argentina</a></li>
-                    <li><a href="ligafemenina.html" class="navbar-link">Liga Femenina</a></li>
-                    <!-- <li><a href="ligafederal.html" class="navbar-link">Liga Federal</a></li> -->
+                    <li><a href="ligafederal.html" class="navbar-link">Liga Federal</a></li>
                     <li><a href="premetro.html" class="navbar-link">Liga Metropolitana</a></li>
                 </ul>
 
@@ -151,8 +150,9 @@
                         
                         <div class="stat-card">
 
-                            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                            <div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 20px;">
                                 <h3 class="card-header-title" style="margin:0;">Partidos</h3>
+                                <span id="zone-stadium-banner" class="hidden" style="font-size:0.8rem; font-weight:800; color:var(--accent-color); background:var(--bg-base); padding:5px 10px; border-radius:8px; border:1px solid var(--border-color);"></span>
                             </div>
 
                             <div id="matches-container">
@@ -178,9 +178,9 @@
                                             <th class="col-pg" title="Ganados">PG</th>
                                             <th class="col-pp" title="Perdidos">PP</th>
                                             <th class="col-pct" title="Porcentaje">%</th>
-                                            <th class="col-pf" title="Goles a Favor">GF</th>
-                                            <th class="col-pc" title="Goles en Contra">GC</th>
-                                            <th class="col-dg" title="Diferencia de Gol">DG</th>
+                                            <th class="col-pf" title="Puntos a Favor">PF</th>
+                                            <th class="col-pc" title="Puntos en Contra">PC</th>
+                                            <th class="col-dg" title="Diferencia de Puntos">DIF</th>
                                             <th class="col-racha" title="Últimos 5 partidos">Racha</th>
                                         </tr>
 
@@ -197,8 +197,11 @@
                                 </table>
 
                             </div>
+
+                            <!-- TABLA COMPARATIVA DE MEJORES SEGUNDOS (VISIBLE SOLO SI LA FASE TIENE ESA REGLA) -->
+                            <div id="best-seconds-public-box" class="hidden" style="margin-top: 25px;"></div>
                             
-                            <div class="standings-legend" style="margin-top: 25px; padding: 15px; background: var(--card-bg); border-radius: 12px; border: 1px dashed var(--border-color); font-size: 0.85rem; font-weight: 700; color: var(--cool-gray);">
+                            <div id="standings-legend" class="standings-legend" style="margin-top: 25px; padding: 15px; background: var(--card-bg); border-radius: 12px; border: 1px dashed var(--border-color); font-size: 0.85rem; font-weight: 700; color: var(--cool-gray);">
                                 
                                 <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 10px;">
                                     <div style="width: 14px; height: 14px; background: #28a745; border-radius: 4px; flex-shrink: 0;"></div>
@@ -259,17 +262,7 @@
 
             <div class="container">
                 <div class="footer-brand"><a href="#" class="logo"><img src="assets/image/favicon.png" width="100px"></a><p class="footer-text">Seguinos en nuestras redes!</p><ul class="social-list"><li><a href="https://linktr.ee/basquetaldia" class="social-link" target="_blank"><i class="ri-links-line"></i></a></li></ul></div>
-                
-                <div class="footer-link-box">
-                    
-                    <ul class="footer-list">
-                        <li><p class="footer-item-title">Competencias</p></li>
-                        <li><a href="liganacional.html" class="footer-link">Liga Nacional</a></li>
-                        <li><a href="ligaargentina.html" class="footer-link">Liga Argentina</a></li>
-                        <li><a href="ligafemenina.html" class="footer-link">Liga Femenina</a></li>
-                        <!-- <li><a href="ligafederal.html" class="footer-link">Liga Federal</a></li> -->
-                        <li><a href="premetro.html" class="footer-link">Liga Metropolitana</a></li></ul></div>
-            
+                <div class="footer-link-box"><ul class="footer-list"><li><p class="footer-item-title">Competencias</p></li><li><a href="liganacional.html" class="footer-link">Liga Nacional</a></li><li><a href="ligaargentina.html" class="footer-link">Liga Argentina</a></li><li><a href="ligafederal.html" class="footer-link">Liga Federal</a></li><li><a href="premetro.html" class="footer-link">Liga Metropolitana</a></li></ul></div>
             </div>
 
         </div>
@@ -287,6 +280,15 @@
     </footer>
 
     <style>
+        .t-logo, .dmc-logo, .cal-team-logo {
+            background: transparent !important;
+            border: none !important;
+            box-shadow: none !important;
+            padding: 0 !important;
+            border-radius: 0 !important;
+            object-fit: contain;
+        }
+
         .racha-box { display: flex; gap: 4px; justify-content: center; align-items: center; }
         .r-badge { width: 22px; height: 22px; border-radius: 4px; display: flex; align-items: center; justify-content: center; font-size: 0.75rem; font-weight: 900; color: white; }
         .r-win { background-color: var(--green); } .r-loss { background-color: var(--red); }
@@ -302,6 +304,38 @@
         .day-accordion summary:hover { background: #f1f5f9; }
         .day-accordion summary::-webkit-details-marker { display: none; }
         .day-accordion-content { padding-top: 10px; display: flex; flex-direction: column; gap: 10px; }
+
+        .best-sec-public-card {
+            background: var(--bg-base, #f8fafc);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            overflow: hidden;
+        }
+        .best-sec-public-header {
+            padding: 10px 14px;
+            font-weight: 900;
+            font-size: 0.85rem;
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+        }
+        .best-sec-public-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.82rem;
+        }
+        .best-sec-public-table th,
+        .best-sec-public-table td {
+            padding: 8px 6px;
+            text-align: center;
+            border-bottom: 1px solid var(--border-color);
+            font-weight: 700;
+        }
+        .best-sec-public-table tr:last-child td {
+            border-bottom: none;
+        }
 
         .calendar-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 8px; width: 100%; }
         .calendar-day-header { font-weight: 900; text-align: center; color: var(--cool-gray); padding-bottom: 10px; border-bottom: 2px dashed var(--border-color); text-transform: uppercase; font-size: 0.85rem;}
@@ -323,7 +357,7 @@
         .cal-ev-team.home { justify-content: flex-end; }
         .cal-ev-team.away { justify-content: flex-start; }
         .cal-ev-code { font-size: 0.7rem; white-space: nowrap; overflow: hidden; text-overflow: clip; }
-        .cal-team-logo { width: 16px; height: 16px; object-fit: contain; flex-shrink: 0; }
+        .cal-team-logo { width: 16px; height: 16px; flex-shrink: 0; }
         .cal-channel-logo { width: 30px; height: 30px; object-fit: contain; border-radius: 4px; background: white; padding: 2px; border: 1px solid #e2e8f0; flex-shrink: 0;}
         .cal-ev-res-box { display: flex; align-items: center; background: var(--bg-base); padding: 1px 4px; border-radius: 4px; margin: 0 1px; flex-shrink: 0; white-space: nowrap; border: 1px solid var(--border-color); }
         .cal-ev-res-pts { font-size: 0.75rem; }
