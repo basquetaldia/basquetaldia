@@ -21,67 +21,46 @@
     <!-- ICONS -->
     <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
     <link href="https://cdn.jsdelivr.net/npm/remixicon@3.4.0/fonts/remixicon.css" rel="stylesheet">
-
 </head>
 <body>
 
     <header class="header" id="header" data-header>
-
         <div class="container">
-
             <a href="index.html" class="logo"><img src="assets/image/favicon.png" width="50px"></a>
-
             <button class="menu-toggle-btn" id="menu-toggle-btn" data-nav-toggle-btn>
                 <i class="ri-menu-line"></i>
             </button>
-
             <nav class="navbar">
-
                 <ul class="navbar-list">
                     <li><a href="liganacional.html" class="navbar-link">Liga Nacional</a></li>
                     <li><a href="ligaargentina.html" class="navbar-link">Liga Argentina</a></li>
                     <li><a href="ligafemenina.html" class="navbar-link">Liga Femenina</a></li>
-                    <!-- <li><a href="ligafederal.html" class="navbar-link">Liga Federal</a></li> -->
+                    <li><a href="ligafederal.html" class="navbar-link">Liga Federal</a></li>
                     <li><a href="premetro.html" class="navbar-link">Liga Metropolitana</a></li>
                 </ul>
-
                 <div class="header-actions">
                     <a href="https://linktr.ee/basquetaldia" target="_blank" class="header-action-link">ENLACES</a>
                 </div>
-
             </nav>
-
         </div>
-
     </header>
 
     <main>
-
         <article>
-
             <section class="hero" id="hero">
-
                 <div class="container">
-
                     <div class="hero-content">
-
                         <h1 class="h1 hero-title">Liga Femenina</h1>
-
                         <p class="form-text" style="align-content: center;">
                             <span><i class="ri-error-warning-line"></i></span>
                             LA MÁXIMA CATEGORÍA DEL BÁSQUET FEMENINO. CONSULTA TABLA Y RESULTADOS AQUÍ.
                         </p>
-
                     </div>
-
                     <figure class="hero-banner"><img src="assets/image/LFB.svg" onerror="this.src='assets/image/favicon.png'" alt="Liga Femenina" style="max-height: 150px;"></figure>
-
                 </div>
-
             </section>
 
             <section class="filters-section">
-
                 <div class="container">
                     
                     <div class="view-toggle-container">
@@ -91,208 +70,171 @@
                     </div>
 
                     <div class="filter-container" id="zone-filters" style="display:flex; justify-content:center; flex-wrap:wrap; gap:15px;">
-
                         <div class="custom-select-wrapper">
-
                             <label for="phaseSelect">Seleccionar FASE</label>
-
                             <select id="phaseSelect" class="custom-select" onchange="updatePublicConferenceSelect()">
                                 <option value="">Cargando Fases...</option>
                             </select>
-
                         </div>
-
                         <div class="custom-select-wrapper">
-
                             <label for="conferenceSelect">Seleccionar CONFERENCIA</label>
-
                             <select id="conferenceSelect" class="custom-select" onchange="loadData()" disabled>
                                 <option value="">Esperando fase...</option>
                             </select>
-
                         </div>
-
                         <div class="custom-select-wrapper">
-
                             <label for="teamFilterSelect">Filtrar EQUIPO</label>
-
                             <select id="teamFilterSelect" class="custom-select" onchange="filterMatchesByTeam()" disabled>
                                 <option value="">Todos los equipos</option>
                             </select>
-
                         </div>
-
                     </div>
 
                     <div class="filter-container hidden" id="daily-filters">
-
                         <div style="display:flex; align-items:flex-end; justify-content:center; gap: 10px; max-width: 400px; margin: 0 auto; width: 100%;">
-
                             <div class="custom-select-wrapper" style="flex:1; margin-bottom: 0;">
                                 <label for="dailyDateSelect">Fecha de los Partidos</label>
                                 <input type="date" id="dailyDateSelect" class="custom-select" style="width:100%;" onchange="loadDailyMatches()">
                             </div>
-
                             <button class="btn-hoy" style="height: 48px; padding: 0 20px; white-space: nowrap; flex-shrink: 0; background: var(--accent-color); color: white; border: none; border-radius: 8px; font-weight: 800; cursor: pointer; transition: 0.2s;" onclick="setToday()">HOY</button>
-                        
                         </div>
-
                     </div>
 
                 </div>
-
             </section>
 
             <section class="about" id="stats-section">
-
                 <div class="container">
 
+                    <!-- VISTA TORNEO -->
                     <div id="view-zone-content" class="stats-grid">
                         
                         <div class="stat-card">
-
                             <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
                                 <h3 class="card-header-title" style="margin:0;">Partidos</h3>
                             </div>
-
                             <div id="matches-container">
-                                <p style="text-align:center; color:#888; padding: 30px;">Selecciona una conferencia para ver los partidos.</p>
+                                <p style="text-align:center; color:#888; padding: 30px;">Cargando partidos...</p>
                             </div>
-
                         </div>
 
                         <div class="stat-card">
-
-                            <h3 class="card-header-title">Posiciones</h3>
-
-                            <div class="table-responsive">
-
-                                <table>
-
-                                    <thead>
-
-                                        <tr>
-                                            <th>Pos</th>
-                                            <th style="text-align:center;">Equipo</th>
-                                            <th class="col-pj" title="Partidos Jugados">PJ</th>
-                                            <th class="col-pg" title="Ganados">PG</th>
-                                            <th class="col-pp" title="Perdidos">PP</th>
-                                            <th class="col-pct" title="Porcentaje">%</th>
-                                            <th class="col-pf" title="Goles a Favor">GF</th>
-                                            <th class="col-pc" title="Goles en Contra">GC</th>
-                                            <th class="col-dg" title="Diferencia de Gol">DG</th>
-                                            <th class="col-racha" title="Últimos 5 partidos">Racha</th>
-                                        </tr>
-
-                                    </thead>
-
-                                    <tbody id="standings-body">
-
-                                        <tr>
-                                            <td colspan="10" style="text-align:center; color:#888; padding:30px;">Esperando selección...</td>
-                                        </tr>
-
-                                    </tbody>
-
-                                </table>
-
+                            <h3 class="card-header-title" id="standings-section-title">Posiciones</h3>
+                            <div id="standings-tables-container">
+                                <div class="table-responsive">
+                                    <table>
+                                        <thead>
+                                            <tr>
+                                                <th>Pos</th>
+                                                <th style="text-align:center;">Equipo</th>
+                                                <th class="col-pj" title="Partidos Jugados">PJ</th>
+                                                <th class="col-pg" title="Ganados">PG</th>
+                                                <th class="col-pp" title="Perdidos">PP</th>
+                                                <th class="col-pct" title="Porcentaje">%</th>
+                                                <th class="col-pf" title="Puntos a Favor">GF</th>
+                                                <th class="col-pc" title="Puntos en Contra">GC</th>
+                                                <th class="col-dg" title="Diferencia de Puntos">DG</th>
+                                                <th class="col-racha" title="Últimos 5 partidos">Racha</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody id="standings-body">
+                                            <tr>
+                                                <td colspan="10" style="text-align:center; color:#888; padding:30px;">Cargando posiciones...</td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
                             </div>
-                            
-                            <div class="standings-legend" style="margin-top: 25px; padding: 15px; background: var(--card-bg); border-radius: 12px; border: 1px dashed var(--border-color); font-size: 0.85rem; font-weight: 700; color: var(--cool-gray);">
-                                
-                                <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 10px;">
-                                    <div style="width: 14px; height: 14px; background: #28a745; border-radius: 4px; flex-shrink: 0;"></div>
-                                    <span>1° al 4° Puesto (Clasifican directamente a 8vos)</span>
-                                </div>
-
-                                <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 10px;">
-                                    <div style="width: 14px; height: 14px; background: #8fd19e; border-radius: 4px; flex-shrink: 0;"></div>
-                                    <span>5° al 12° Puesto (Clasifican a Reclasificación)</span>
-                                </div>
-
-                                <div style="display: flex; align-items: center; gap: 10px;">
-                                    <div style="width: 14px; height: 14px; background: #dc3545; border-radius: 4px; flex-shrink: 0;"></div>
-                                    <span>17° Puesto (Descenso)</span>
-                                </div>
-
-                            </div>
-
                         </div>
 
                     </div>
 
+                    <!-- VISTA PARTIDOS DEL DIA -->
                     <div id="view-daily-content" class="hidden">
-
                         <div id="daily-matches-container">
                             <p style="text-align:center; color:#888; padding: 30px;">Selecciona una fecha.</p>
                         </div>
-
                     </div>
 
+                    <!-- VISTA CALENDARIO MENSUAL -->
                     <div id="view-calendar-content" class="hidden">
-
                         <div class="stat-card" style="width: 100%;">
-
                             <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:25px; background:var(--bg-base); padding:10px; border-radius:12px; border:1px solid var(--border-color);">
                                 <button class="btn-hoy" style="padding:10px 15px; background:var(--card-bg); color:var(--cool-gray); border:1px solid var(--border-color);" onclick="changeMonth(-1)"><i class="ri-arrow-left-s-line" style="font-size: 1.2rem;"></i></button>
                                 <h3 id="calendar-month-year" style="margin:0; text-align:center; font-family:'Mulish', sans-serif; font-weight:900; color:var(--accent-color); font-size:1.3rem; text-transform:uppercase;">Mes Año</h3>
                                 <button class="btn-hoy" style="padding:10px 15px; background:var(--card-bg); color:var(--cool-gray); border:1px solid var(--border-color);" onclick="changeMonth(1)"><i class="ri-arrow-right-s-line" style="font-size: 1.2rem;"></i></button>
                             </div>
-
                             <div id="calendar-grid" class="calendar-grid"></div>
-
                         </div>
-
                     </div>
 
                 </div>
-                
             </section>
-
         </article>
-
     </main>
 
     <footer>
-
         <div class="footer-top">
-
             <div class="container">
                 <div class="footer-brand"><a href="#" class="logo"><img src="assets/image/favicon.png" width="100px"></a><p class="footer-text">Seguinos en nuestras redes!</p><ul class="social-list"><li><a href="https://linktr.ee/basquetaldia" class="social-link" target="_blank"><i class="ri-links-line"></i></a></li></ul></div>
-                <div class="footer-link-box">
-                    
-                    <ul class="footer-list">
-                        <li><p class="footer-item-title">Competencias</p></li>
-                        <li><a href="liganacional.html" class="footer-link">Liga Nacional</a></li>
-                        <li><a href="ligaargentina.html" class="footer-link">Liga Argentina</a></li>
-                        <li><a href="ligafemenina.html" class="footer-link">Liga Femenina</a></li>
-                        <!-- <li><a href="ligafederal.html" class="footer-link">Liga Federal</a></li> -->
-                        <li><a href="premetro.html" class="footer-link">Liga Metropolitana</a></li></ul>
-                </div>
-                
+                <div class="footer-link-box"><ul class="footer-list"><li><p class="footer-item-title">Competencias</p></li><li><a href="liganacional.html" class="footer-link">Liga Nacional</a></li><li><a href="ligaargentina.html" class="footer-link">Liga Argentina</a></li><li><a href="ligafemenina.html" class="footer-link">Liga Femenina</a></li><li><a href="ligafederal.html" class="footer-link">Liga Federal</a></li><li><a href="premetro.html" class="footer-link">Liga Metropolitana</a></li></ul></div>
             </div>
-
         </div>
-
-        <div class="footer-botton">
-
-            <div class="container">
-                <center>
-                    <p class="copyright">Desarrollado por <a href="https://www.instagram.com/pedro.miteff" target="_blank">Pedro Miteff Canal</a>.</p>
-                </center>
-            </div>
-
-        </div>
-    
+        <div class="footer-botton"><div class="container"><center><p class="copyright">Desarrollado por <a href="https://www.instagram.com/pedro.miteff" target="_blank">Pedro Miteff Canal</a>.</p></center></div></div>
     </footer>
 
+    <!-- ESTILOS ADICIONALES -->
     <style>
-
         .racha-box { display: flex; gap: 4px; justify-content: center; align-items: center; }
         .r-badge { width: 22px; height: 22px; border-radius: 4px; display: flex; align-items: center; justify-content: center; font-size: 0.75rem; font-weight: 900; color: white; }
         .r-win { background-color: var(--green); } .r-loss { background-color: var(--red); }
         .col-racha { text-align: center; }
         .team-link { color: inherit; text-decoration: none; }
+
+        /* BLOQUES DE TABLA POR ZONA / CONFERENCIA */
+        .zone-table-block { margin-bottom: 26px; }
+        .zone-table-block:last-child { margin-bottom: 0; }
+        .zone-table-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 12px;
+            padding: 9px 14px;
+            background: var(--bg-base, #f8fafc);
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+        }
+        .zone-table-title {
+            font-family: 'Mulish', sans-serif;
+            font-weight: 900;
+            font-size: 0.95rem;
+            color: var(--accent-color);
+            text-transform: uppercase;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .zone-stadium-tag {
+            font-size: 0.76rem;
+            font-weight: 800;
+            color: var(--cool-gray);
+            background: var(--card-bg, #fff);
+            border: 1px solid var(--border-color);
+            padding: 3px 10px;
+            border-radius: 999px;
+        }
+        .match-conf-pill {
+            display: inline-block;
+            font-size: 0.68rem;
+            font-weight: 800;
+            color: var(--accent-color);
+            background: rgba(0, 80, 184, 0.08);
+            padding: 2px 7px;
+            border-radius: 6px;
+            margin-left: 6px;
+        }
 
         .day-accordion { margin-bottom: 12px; }
         .day-accordion summary {
@@ -364,6 +306,8 @@
             .cal-ev-team { gap: 8px; }
         }
 
+        body.dark-mode .zone-table-header { background: #0f172a; border-color: #334155; }
+        body.dark-mode .zone-stadium-tag { background: #1e293b; border-color: #334155; color: #94a3b8; }
         body.dark-mode .calendar-day { background: #0f172a; border-color: #334155; }
         body.dark-mode .calendar-event { background: #1e293b; border-color: #334155; }
         body.dark-mode .cal-channel-logo { border-color: #334155; }
@@ -377,6 +321,5 @@
 
     <script type="module" src="assets/js/ligafemenina.js"></script>
     <script src="assets/js/principal.js"></script>
-    
 </body>
 </html>
